@@ -3,7 +3,7 @@ const cors = require('cors');
 require('dotenv').config();
 
 const db = require('./db');
-
+const alimentosRoutes = require('./routes/alimentosRoutes');
 const app = express();
 
 // Middlewares
@@ -14,6 +14,7 @@ app.use(express.json());
 app.get('/', (req, res) => {
   res.json({ mensaje: '¡Servidor de NutriFit funcionando correctamente!' });
 });
+app.use('/api/alimentos', alimentosRoutes);
 
 // Comprobar conexión a la base de datos y arrancar el servidor
 const PORT = process.env.PORT || 3000;
